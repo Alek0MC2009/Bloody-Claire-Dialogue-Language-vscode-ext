@@ -1,0 +1,77 @@
+{
+    "$schema": "vscode://schemas/color-theme",
+    "name": "BLCDL Monokai",
+    "include": "./node_modules/...",
+    "tokenColors": [
+        {
+            "name": "Dialogo Key",
+            "scope": "variable.other.dialogo-key",
+            "settings": {
+                "foreground": "#4FC1FF",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "name": "Dialogo Separator",
+            "scope": "punctuation.separator.dialogo",
+            "settings": {
+                "foreground": "#808080",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "name": "Dialogo Normal Text",
+            "scope": "string.unquoted.dialogo-text",
+            "settings": {
+                "foreground": "#E6EDF3"
+            }
+        },
+        {
+            "name": "Dialogo Locale Header",
+            "scope": "entity.name.tag.dialogo-locale",
+            "settings": {
+                "foreground": "#9CDCFE"
+            }
+        },
+        {
+            "name": "Dialogo Control Tag",
+            "scope": "keyword.control.dialogo",
+            "settings": {
+                "foreground": "#FF6B6B",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "name": "Dialogo Param Tag",
+            "scope": "keyword.other.dialogo-param",
+            "settings": {
+                "foreground": "#DCDCAA",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "name": "Dialogo Pause Tag",
+            "scope": "keyword.operator.dialogo-pause",
+            "settings": {
+                "foreground": "#C586C0",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "name": "Dialogo Escape Tag",
+            "scope": "keyword.operator.dialogo-escape",
+            "settings": {
+                "foreground": "#DA70D6",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "name": "Dialogo Newline Escape",
+            "scope": "constant.character.escape.dialogo",
+            "settings": {
+                "foreground": "#569CD6",
+                "fontStyle": "bold"
+            }
+        }
+    ]
+}

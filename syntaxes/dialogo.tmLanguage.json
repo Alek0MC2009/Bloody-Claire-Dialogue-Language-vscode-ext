@@ -1,0 +1,139 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "Dialogo",
+    "scopeName": "source.dialogo",
+    "patterns": [
+        {
+            "include": "#header"
+        },
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#row"
+        }
+    ],
+    "repository": {
+        "header": {
+            "begin": "^(key)(;)",
+            "end": "$",
+            "beginCaptures": {
+                "1": {
+                    "name": "variable.other.dialogo-key"
+                },
+                "2": {
+                    "name": "punctuation.separator.dialogo"
+                }
+            },
+            "patterns": [
+                {
+                    "name": "entity.name.tag.dialogo-locale",
+                    "match": "[^;\\r\\n]+"
+                },
+                {
+                    "name": "punctuation.separator.dialogo",
+                    "match": ";"
+                }
+            ]
+        },
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.double-slash.dialogo",
+                    "match": "^\\s*//.*$"
+                }
+            ]
+        },
+        "row": {
+            "begin": "^([^;\\r\\n]+)(;)",
+            "end": "$",
+            "beginCaptures": {
+                "1": {
+                    "name": "variable.other.dialogo-key"
+                },
+                "2": {
+                    "name": "punctuation.separator.dialogo"
+                }
+            },
+            "patterns": [
+                {
+                    "name": "punctuation.separator.dialogo",
+                    "match": ";"
+                },
+                {
+                    "include": "#cell-content"
+                }
+            ]
+        },
+        "cell-content": {
+            "patterns": [
+                {
+                    "include": "#tags-control"
+                },
+                {
+                    "include": "#tags-param"
+                },
+                {
+                    "include": "#tags-pause"
+                },
+                {
+                    "include": "#tags-escape"
+                },
+                {
+                    "include": "#tags-newline"
+                },
+                {
+                    "include": "#normal-text"
+                }
+            ]
+        },
+        "tags-control": {
+            "patterns": [
+                {
+                    "name": "keyword.control.dialogo",
+                    "match": "/(?:df|EG|end_gd|wave|end_wv|shake|end_sh|glitch|end_gl|MN|IB|IP|NL|NA|NX|NY)\\b"
+                }
+            ]
+        },
+        "tags-param": {
+            "patterns": [
+                {
+                    "name": "keyword.other.dialogo-param",
+                    "match": "/(?:sfx:|sprite:|f[0-9A-Z]|c[0-9A-Z]|speaker%|C\\{[^}]*\\}|C\\{)"
+                }
+            ]
+        },
+        "tags-pause": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.dialogo-pause",
+                    "match": "\\^\\d+"
+                }
+            ]
+        },
+        "tags-escape": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.dialogo-escape",
+                    "match": "&{1,2}"
+                }
+            ]
+        },
+        "tags-newline": {
+            "patterns": [
+                {
+                    "name": "constant.character.escape.dialogo",
+                    "match": "\\\\n"
+                }
+            ]
+        },
+        "normal-text": {
+            "patterns": [
+                {
+                    "name": "string.unquoted.dialogo-text",
+                    "match": "(?:(?!/|&|\\^|\\\\n|;).)+"
+                }
+            ]
+        }
+    }
+}

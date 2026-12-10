@@ -1,0 +1,69 @@
+{
+    "name": "blc-dialogue-support",
+    "displayName": "BLCDL Support",
+    "publisher": "aleko",
+    "description": "Resaltado de sintaxis, autocompletado inteligente y avisos para scripts de diálogo",
+    "version": "1.1.2",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "onLanguage:dialogo"
+    ],
+    "categories": [
+        "Programming Languages"
+    ],
+    "scripts": {
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "package": "npm run compile && npx @vscode/vsce package"
+    },
+    "contributes": {
+        "themes": [
+            {
+                "label": "BLCDL Monokai",
+                "uiTheme": "vs-dark",
+                "path": "./themes/blcdl-monokai.json"
+            }
+        ],
+        "languages": [
+            {
+                "id": "dialogo",
+                "aliases": [
+                    "BLCDL",
+                    "Dialogo",
+                    "dialogo"
+                ],
+                "extensions": [
+                    ".dlg",
+                    ".dialog",
+                    ".blcdl"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "dialogo",
+                "scopeName": "source.dialogo",
+                "path": "./syntaxes/dialogo.tmLanguage.json"
+            }
+        ],
+        "snippets": [
+            {
+                "language": "dialogo",
+                "path": "./snippets/dialogo.code-snippets"
+            }
+        ],
+        "configurationDefaults": {
+            "[dialogo]": {
+                "editor.wordWrap": "on"
+            }
+        }
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.80.0",
+        "typescript": "^5.0.0"
+    }
+}

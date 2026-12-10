@@ -1,0 +1,37 @@
+{
+    "Efecto Wave": {
+        "prefix": "/wave",
+        "body": [
+            "/wave${1:texto}/end_wv"
+        ],
+        "description": "Envuelve texto con efecto wave"
+    },
+    "Efecto Shake": {
+        "prefix": "/shake",
+        "body": [
+            "/shake${1:texto}/end_sh"
+        ],
+        "description": "Envuelve texto con efecto shake"
+    },
+    "Efecto Glitch": {
+        "prefix": "/glitch",
+        "body": [
+            "/glitch${1:texto}/end_gl"
+        ],
+        "description": "Envuelve texto con efecto glitch"
+    },
+    "Sonido SFX": {
+        "prefix": "/sfx",
+        "body": [
+            "/sfx:${1:nombre_sonido}"
+        ],
+        "description": "Reproduce un efecto de sonido"
+    },
+    "Sprite": {
+        "prefix": "/sprite",
+        "body": [
+            "/sprite:${1:nombre_sprite}"
+        ],
+        "description": "Cambia el sprite del personaje"
+    }
+}
